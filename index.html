@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Toi Ma Toufa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff4d6d,#ff9a9e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+/* Pages */
+.page{
+  position:absolute;
+  width:90%;
+  max-width:420px;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(15px);
+  border-radius:30px;
+  padding:35px 25px;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,0,0,0.4);
+  opacity:0;
+  transform:scale(0.7);
+  pointer-events:none;
+  transition:0.8s;
+}
+
+.page.active{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+h1{
+  font-size:2rem;
+  margin-bottom:15px;
+  text-shadow:0 0 20px white;
+}
+
+.name{
+  color:#ffe0ea;
+  font-weight:bold;
+}
+
+p{
+  font-size:1.1rem;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+button{
+  border:none;
+  padding:12px 28px;
+  border-radius:25px;
+  font-size:1rem;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff416c,#ff1c47);
+  color:white;
+  transition:0.3s;
+  margin:5px;
+}
+
+button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 20px pink;
+}
+
+/* Coeurs */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:fall linear infinite;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  from{transform:translateY(-50px);}
+  to{transform:translateY(110vh);}
+}
+
+/* Bouton Non */
+#noBtn{
+  background:white;
+  color:#ff416c;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h1>💌 Coucou <span class="name" id="loveName"></span></h1>
+
+<p>J’ai préparé ce message juste pour toi ❤️</p>
+
+<p id="type"></p>
+
+<button onclick="next(1)">Commencer 💖</button>
+</div>
+
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h1>✨ Notre Rencontre</h1>
+
+<p>
+À ce jour où j’ai posé les yeux sur toi,<br>
+J’ai succombé sous ton charme…<br>
+Comme si le destin, d’un simple éclat,<br>
+Avait gravé ton nom dans mon âme 💖
+</p>
+
+<button onclick="next(2)">Suite 💕</button>
+</div>
+
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<h1>🥰 Ce Que J’aime Chez Toi</h1>
+
+<p>
+Tes rires me font fondre 😍<br>
+Ta façon d’illuminer mes mondes ✨<br>
+Ton regard qui me parle sans mot 💞<br>
+Ta tendresse qui me rassure ❤️<br><br>
+Chaque jour, je tombe encore plus amoureux de toi 💖
+</p>
+
+<button onclick="next(3)">Encore 😘</button>
+</div>
+
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<h1>💭 Quand Je Pense À Toi</h1>
+
+<p>
+Quand je pense à toi, mon cœur s’emballe,<br>
+Chaque souvenir devient une douce ballade.<br>
+Ton rire résonne et illumine mes jours,<br>
+Ta tendresse me couvre d’un amour toujours.<br><br>
+
+Quand je pense à toi, tout semble plus beau,<br>
+Chaque instant loin de toi paraît trop tôt.<br>
+Et je me surprends à sourire sans fin,<br>
+Car penser à toi, c’est savoir que ma vie a enfin un sens. 💖
+</p>
+
+<button onclick="goTo45()">Continuer 💖</button>
+
+
+</div>
+
+<!-- PAGE 4.5 -->
+<div class="page" id="p45">
+<h1>💞 Un Souvenir Inoubliable</h1>
+
+<p>
+Je dirai ce jour où j’ai serré la femme de ma vie dans mes bras,<br>
+Où j’ai plongé dans tes yeux et senti que tout s’arrêtait là.<br>
+Notre premier baiser, doux et passionné,<br>
+Et ce moment où je t’ai embrassée très fort, enivré.<br><br>
+
+Chaque seconde de ce jour reste gravée en moi,<br>
+Un souvenir précieux que rien n’effacera. 💖
+</p>
+
+<button onclick="next45()">Continuer 💕</button>
+</div>
+
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<h1>🌍 Mon Rêve Avec Toi</h1>
+
+<p>
+Je rêve de poser une alliance à ton doigt 💍<br>
+Devant nos familles, remplis de joie ❤️<br>
+De nos mains liées pour toujours 💞<br>
+D’un amour sans détour ✨<br><br>
+Toi et moi, unis à jamais 💖
+</p>
+
+
+<button onclick="next(5)">Presque fini 💕</button>
+
+</div>
+
+
+<!-- PAGE 6 -->
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+<h1>💖 Pour Toi</h1>
+<p>
+Avec toi, chaque jour est un cadeau.<br>
+Je veux continuer cette belle aventure, main dans la main, pour toujours 💞
+</p>
+<button onclick="next(6)">Continuer 💖</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="p7">
+<h1>🎉 Je T’aime ❤️</h1>
+
+<p>
+Merci d’être La Femme de Ma Vie💖<br>
+Je t’aimerai toujours 😘
+</p>
+
+<p>💞💞💞💞💞</p>
+</div>
+
+
+<script>
+
+/* ====== PRENOM ICI ====== */
+const name = "Ma Toufa"; // CHANGE ICI
+
+/* Affichage du prénom */
+document.getElementById("loveName").textContent = name;
+document.getElementById("loveName2").textContent = name;
+
+
+/* Machine à écrire */
+const text = `${name}, ce message est pour toi... Je t’aime ❤️`;
+let i=0;
+const el=document.getElementById("type");
+
+function type(){
+  if(i<text.length){
+    el.innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,70);
+  }
+}
+type();
+
+
+/* Navigation */
+function next(n){
+  document.getElementById("p"+n).classList.remove("active");
+  document.getElementById("p"+(n+1)).classList.add("active");
+}
+
+function yes(){
+  document.getElementById("p6").classList.remove("active");
+  document.getElementById("p7").classList.add("active");
+  confetti();
+}
+
+
+/* Bouton Non qui fuit */
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.position="absolute";
+  noBtn.style.left=Math.random()*80+"vw";
+  noBtn.style.top=Math.random()*80+"vh";
+});
+
+
+/* Coeurs */
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=15+Math.random()*25+"px";
+  h.style.animationDuration=3+Math.random()*4+"s";
+
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),7000);
+}
+
+setInterval(heart,300);
+
+
+/* Confettis */
+function confetti(){
+  for(let i=0;i<50;i++){
+    setTimeout(heart,i*50);
+  }
+}
+ function goTo45(){
+  document.getElementById("p4").classList.remove("active");
+  document.getElementById("p45").classList.add("active");
+}
+
+function next45(){
+  document.getElementById("p45").classList.remove("active");
+  document.getElementById("p5").classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
